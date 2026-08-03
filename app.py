@@ -22,12 +22,12 @@ migrate = Migrate(app, db)
 
 
 
-@app.route("/")
-def home():
+# @app.route("/")
+# def home():
 
-    return jsonify({
-        "message": "Workout API is running"
-    })
+#     return jsonify({
+#         "message": "Workout API is running"
+#     })
 
 
 @app.route("/workouts", methods=["GET"])

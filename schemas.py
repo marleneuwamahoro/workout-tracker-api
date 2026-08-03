@@ -3,7 +3,6 @@ from marshmallow_sqlalchemy import SQLAlchemyAutoSchema
 
 from models import Workout, Exercise, WorkoutExercise
 
-
 class ExerciseSchema(SQLAlchemyAutoSchema):
     class Meta:
         model = Exercise
@@ -44,14 +43,7 @@ class WorkoutExerciseSchema(SQLAlchemyAutoSchema):
     duration = fields.Integer(
         validate=validate.Range(min=1)
     )
-workout_schema = WorkoutSchema()
-workouts_schema = WorkoutSchema(many=True)
 
-exercise_schema = ExerciseSchema()
-exercises_schema = ExerciseSchema(many=True)
-
-workout_exercise_schema = WorkoutExerciseSchema()
-workout_exercises_schema = WorkoutExerciseSchema(many=True)
 
 class WorkoutSchema(SQLAlchemyAutoSchema):
     class Meta:
@@ -79,4 +71,12 @@ class WorkoutSchema(SQLAlchemyAutoSchema):
         WorkoutExerciseSchema,
         many=True
     )
-    
+
+workout_schema = WorkoutSchema()
+workouts_schema = WorkoutSchema(many=True)
+
+exercise_schema = ExerciseSchema()
+exercises_schema = ExerciseSchema(many=True)
+
+workout_exercise_schema = WorkoutExerciseSchema()
+workout_exercises_schema = WorkoutExerciseSchema(many=True)
